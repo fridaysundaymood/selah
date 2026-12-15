@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Selah</title>
+<meta name="theme-color" content="#f4ecdc">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Selah">
+<link rel="preload" href="fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.dataset.time = ((h) => h >= 4 && h < 15 ? "pagi" : "malam")(new Date().getHours());</script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#top" aria-label="Selah, ke atas"><img src="icon-192.png" alt="" width="28" height="28">Selah</a>
+    <div class="switch" role="tablist" aria-label="Rutinitas">
+      <button role="tab" data-r="pagi">Pagi</button>
+      <button role="tab" data-r="malam">Malam</button>
+      <button role="tab" data-r="novena">Novena</button>
+    </div>
+    <details class="menu">
+      <summary aria-label="Pengaturan / Settings"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/><circle cx="7" cy="6" r="1.8"/><circle cx="13" cy="10" r="1.8"/><circle cx="8" cy="14" r="1.8"/></svg></summary>
+      <div class="panel">
+        <p class="panel-t" id="menu-title"></p>
+        <div class="row"><span id="l-lang"></span><div class="seg"><button data-lang="id">Indonesia</button><button data-lang="en">English</button></div></div>
+        <div class="row"><span id="l-length"></span><div class="seg"><button data-length="full"></button><button data-length="short"></button></div></div>
+        <div class="row"><span id="l-size"></span><div class="seg"><button data-s="-1" aria-label="A−" class="a-sm">A</button><button data-s="1" aria-label="A+" class="a-lg">A</button></div></div>
+      </div>
+    </details>
+  </div>
+  <div class="track" aria-hidden="true"><i></i></div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <img class="art" src="art.webp" alt="" width="720" height="720">
+    <div class="hero-text">
+      <p class="date" id="date"></p>
+      <h1 id="greet"></h1>
+      <p class="count" id="count"></p>
+    </div>
+  </section>
+  <div class="bacaan" id="bacaan" hidden></div>
+  <ol class="toc" id="toc"></ol>
+  <div id="prayers"></div>
+  <footer class="end" id="end"></footer>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

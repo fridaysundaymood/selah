@@ -1,0 +1,45 @@
+name: Publish Selah
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 22 * * 6" # Sunday 05:00 WIB: fetch any missing month of readings
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      # A failed fetch (site down) must not block publishing the app itself.
+      - name: Fetch readings
+        continue-on-error: true
+        env:
+          TZ: Asia/Jakarta
+        run: bun fetch-readings.ts
+      - name: Commit new readings
+        run: |
+          git add public/bacaan
+          if ! git diff --cached --quiet; then
+            git -c user.name="selah-bot" -c user.email="selah-bot@users.noreply.github.com" commit -m "Add readings"
+            git push
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - id: deploy
+        uses: actions/deploy-pages@v4

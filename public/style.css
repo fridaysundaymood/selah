@@ -1,0 +1,152 @@
+@font-face { font-family: "Literata"; src: url(fonts/literata.woff2) format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Literata"; src: url(fonts/literata-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+
+:root {
+  --step: 0;
+  --progress: 0;
+  /* Pagi: the warm paper and ochre of the icon's sunlit path. */
+  --bg: #f4ecdc;
+  --bg-2: #ebe0c9;
+  --ink: #2b2418;
+  --ink-2: #6a5a3f;
+  --line: #d9c9a8;
+  --gold: #8f6516;
+  --gold-soft: #e7cf98;
+  --bar: rgb(244 236 220 / .9);
+  color-scheme: light;
+}
+:root[data-time="malam"] {
+  /* Malam: the icon's indigo wash, gold kept for the light. */
+  --bg: #111830;
+  --bg-2: #18213f;
+  --ink: #ebe3cf;
+  --ink-2: #a9a58f;
+  --line: #2b3558;
+  --gold: #dcb767;
+  --gold-soft: #3a3a3e;
+  --bar: rgb(17 24 48 / .88);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 76px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 calc(1.125rem + var(--step) * .0625rem)/1.7 "Literata", Georgia, serif;
+  font-optical-sizing: auto;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .4s ease, color .4s ease;
+}
+::selection { background: var(--gold-soft); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; }
+
+/* Top bar */
+.bar { position: sticky; top: 0; z-index: 2; background: var(--bar); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding-top: env(safe-area-inset-top); }
+.bar-in { max-width: 40rem; margin: 0 auto; display: flex; align-items: center; gap: .75rem; padding: .625rem 1.25rem; }
+.brand { display: flex; align-items: center; gap: .5rem; font-weight: 600; font-size: 1.0625rem; letter-spacing: .01em; text-decoration: none; margin-right: auto; }
+.brand img { border-radius: 7px; }
+.switch { display: flex; padding: 3px; border-radius: 999px; background: var(--bg-2); }
+.switch button { border: 0; background: none; padding: .3rem .9rem; border-radius: 999px; font-size: .875rem; color: var(--ink-2); min-height: 36px; transition: background-color .25s, color .25s; }
+.switch button[aria-selected="true"] { background: var(--bg); color: var(--ink); box-shadow: 0 1px 3px rgb(0 0 0 / .12); }
+.menu { position: relative; }
+.menu summary { list-style: none; cursor: pointer; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 999px; color: var(--ink-2); }
+.menu summary::-webkit-details-marker { display: none; }
+.menu[open] summary { background: var(--bg-2); color: var(--ink); }
+.menu summary svg { width: 20px; height: 20px; fill: var(--bg); stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+.panel { position: absolute; right: 0; top: calc(100% + 8px); width: min(19rem, calc(100vw - 2rem)); padding: 1rem; border-radius: 16px; background: var(--bg); border: 1px solid var(--line); box-shadow: 0 16px 40px -16px rgb(0 0 0 / .35); display: grid; gap: .75rem; }
+.panel-t { margin: 0; font-weight: 600; font-size: .9375rem; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; font-size: .875rem; color: var(--ink-2); }
+.seg { display: flex; padding: 3px; border-radius: 999px; background: var(--bg-2); }
+.seg button { border: 0; background: none; border-radius: 999px; padding: .3rem .75rem; min-height: 34px; font-size: .8125rem; color: var(--ink-2); }
+.seg button[aria-pressed="true"] { background: var(--bg); color: var(--ink); box-shadow: 0 1px 3px rgb(0 0 0 / .12); }
+.seg .a-sm { font-size: .75rem; } .seg .a-lg { font-size: 1.05rem; }
+.tr { margin: -.75rem 0 1.25rem; font-size: .8125rem; color: var(--ink-2); }
+.track { height: 2px; background: var(--line); }
+.track i { display: block; height: 100%; background: var(--gold); transform: scaleX(var(--progress)); transform-origin: left; transition: transform .6s cubic-bezier(.16, 1, .3, 1); }
+
+main { max-width: 40rem; margin: 0 auto; padding: 0 1.25rem calc(4rem + env(safe-area-inset-bottom)); }
+
+/* Hero: the icon's painting is the only picture; it carries the mood. */
+.hero { display: flex; align-items: center; gap: 1.125rem; padding: 2rem 0 1.5rem; }
+.art { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; flex: none; box-shadow: 0 8px 24px -10px rgb(0 0 0 / .45); }
+.date { margin: 0; font-size: .875rem; color: var(--ink-2); }
+h1 { margin: .1rem 0 .15rem; font-size: 2rem; line-height: 1.15; font-weight: 500; letter-spacing: -.02em; }
+.count { margin: 0; font-size: .875rem; color: var(--gold); font-variant-numeric: tabular-nums; }
+
+/* Contents */
+.toc { list-style: none; margin: 0 0 1rem; padding: 0; border-top: 1px solid var(--line); counter-reset: n; }
+.toc li { border-bottom: 1px solid var(--line); }
+.toc a { display: flex; align-items: center; gap: .75rem; padding: .7rem .125rem; text-decoration: none; font-size: .9375rem; line-height: 1.35; min-height: 48px; }
+.toc a::before { counter-increment: n; content: counter(n); width: 1.25rem; color: var(--ink-2); font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.toc span { flex: 1; }
+.toc svg, .amin svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.toc svg { color: var(--gold); opacity: 0; transition: opacity .3s; }
+.toc .done svg { opacity: 1; }
+.toc .done span { color: var(--ink-2); }
+
+/* Prayers */
+.prayer { padding: 3.5rem 0 1rem; }
+.prayer > header { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+h2 { margin: 0; font-size: 1.5rem; line-height: 1.25; font-weight: 500; letter-spacing: -.015em; text-wrap: balance; }
+.page { flex: none; font-size: .8125rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+h3 { margin: 2rem 0 .75rem; font-size: 1.0625rem; font-weight: 600; line-height: 1.35; color: var(--gold); text-wrap: balance; }
+.text p { margin: 0 0 1em; white-space: pre-line; text-wrap: pretty; hyphens: auto; }
+.text strong { font-weight: 600; letter-spacing: .02em; }
+.note, .after { font-style: italic; color: var(--ink-2); font-size: .9375em; }
+.after { margin-top: 1.25em !important; }
+
+.days { list-style: none; margin: 0; padding: 0; }
+.days li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .55rem .75rem; margin: 0 -.75rem; border-radius: 12px; color: var(--ink-2); }
+.days em { font-size: .8125rem; font-style: normal; white-space: nowrap; }
+.days .today { background: var(--bg-2); color: var(--ink); font-size: 1.1875em; font-weight: 500; padding: .9rem .75rem; }
+.days .today em { color: var(--gold); font-weight: 400; }
+
+.amin { display: inline-flex; align-items: center; gap: .5rem; margin-top: .75rem; min-height: 48px; padding: 0 1.25rem; border: 1px solid var(--line); border-radius: 999px; background: none; font-size: 1rem; transition: background-color .3s, border-color .3s, color .3s; }
+.amin svg { opacity: .35; transition: opacity .3s; }
+.amin:active { transform: scale(.97); }
+.amin[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--bg); }
+.amin[aria-pressed="true"] svg { opacity: 1; }
+@media (hover: hover) { .amin:hover { border-color: var(--gold); } .toc a:hover span { color: var(--gold); } }
+
+.end { padding: 3rem 0 0; text-align: center; color: var(--ink-2); font-size: .9375rem; }
+.end .fin { font-size: 1.375rem; color: var(--ink); margin-bottom: .25rem; }
+
+/* Today's readings: folded by default so the routine stays first. */
+.bacaan { margin: 0 0 1.5rem; border: 1px solid var(--line); border-radius: 14px; }
+.bacaan summary { list-style: none; cursor: pointer; display: grid; gap: .1rem; padding: .9rem 2.75rem .9rem 1rem; position: relative; }
+.bacaan summary::-webkit-details-marker { display: none; }
+.bacaan summary::after { content: ""; position: absolute; right: 1.1rem; top: 1.3rem; width: 8px; height: 8px; border-right: 1.5px solid var(--ink-2); border-bottom: 1.5px solid var(--ink-2); transform: rotate(45deg); transition: transform .3s; }
+.bacaan details[open] summary::after { transform: rotate(-135deg); top: 1.5rem; }
+.b-t { font-weight: 600; font-size: 1rem; }
+.b-s { font-size: .875rem; color: var(--ink-2); }
+.b-r { font-size: .8125rem; color: var(--gold); font-variant-numeric: tabular-nums; }
+.bacaan details > :not(summary) { margin-left: 1rem; margin-right: 1rem; }
+.mass { margin-top: 1.5rem; }
+.passage { padding-top: 1rem; border-top: 1px solid var(--line); margin-top: 1rem; }
+.passage h4 { margin: 0 0 .5rem; font-size: .875rem; font-weight: 600; color: var(--gold); display: flex; justify-content: space-between; gap: 1rem; }
+.passage h4 span { font-weight: 400; color: var(--ink-2); }
+.passage p { margin: 0; text-wrap: pretty; }
+.passage sup { font-size: .6em; color: var(--ink-2); margin: 0 .2em 0 .35em; font-variant-numeric: tabular-nums; }
+.src { font-size: .8125rem; color: var(--ink-2); margin: 1.25rem 1rem 1rem; }
+
+/* Novena: nine days, filled as they are prayed. */
+.toc .nine { display: flex; gap: .5rem; justify-content: space-between; padding: 1rem 0; border: 0; }
+.nine i { flex: 1; height: 6px; border-radius: 3px; background: var(--line); transition: background-color .4s; }
+.nine i.on { background: var(--gold); }
+:root[data-mode="novena"] .toc { border-top: 0; }
+.amin:disabled { opacity: .4; cursor: default; }
+.restart { margin-top: 1.5rem; border: 0; background: none; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; min-height: 44px; font-size: .9375rem; }
+
+/* Paper edges of the painting fade out so only the wash sits on the page. */
+.mercy { display: block; width: min(100%, 20rem); height: auto; margin: 0 auto 1.75rem; mix-blend-mode: multiply;
+  mask: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(transparent, #000 5%, #000 95%, transparent); mask-composite: intersect; }
+/* At night the painting keeps its paper, framed like a card on the dark page. */
+:root[data-time="malam"] .mercy { mix-blend-mode: normal; mask: none; border-radius: 14px; box-shadow: 0 12px 32px -12px rgb(0 0 0 / .6); }
+:root[data-mode="novena"] .prayer { padding-top: 1.5rem; }
+
+@media (max-width: 440px) { .brand { font-size: 0; gap: 0; } .bar-in { gap: .5rem; } .switch button { padding: .3rem .7rem; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
